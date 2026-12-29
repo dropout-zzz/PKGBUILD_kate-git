@@ -47,8 +47,10 @@ optdepends=('bash-language-server: Bash LSP support'
             'yaml-language-server: YAML LSP support'
             'zls: Zig LSP support')
 source=("git+https://github.com/KDE/${pkgname%-git}.git"
-        0001-add-close-tabs-to-left-right-option.patch)
+        0001-add-close-tabs-to-left-right-option.patch
+        0002-jap-locale.patch)
 sha256sums=('SKIP'
+            'SKIP'
             'SKIP')
 
 pkgver() {
@@ -62,6 +64,7 @@ pkgver() {
 prepare() {
   cd ${pkgname%-git}
   patch -Np1 -i ../0001-add-close-tabs-to-left-right-option.patch
+  patch -Np1 -i ../0002-jap-locale.patch
 }
 
 build() {

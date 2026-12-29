@@ -1,0 +1,17 @@
+diff --git a/po/ja/kate.po b/po/ja/kate.po
+index 43693e750c..e7fd4ace08 100644
+--- a/po/ja/kate.po
++++ b/po/ja/kate.po
+@@ -2750,6 +2750,12 @@ msgstr "タブ(&T)"
+ msgid "&Close Tab"
+ msgstr "タブを閉じる(&C)"
+ 
++msgid "Close Tabs to Left"
++msgstr "左側のタブを閉じる"
++
++msgid "Close Tabs to Right"
++msgstr "右側のタブを閉じる"
++
+ # ACCELERATOR added by translator
+ #: lib/kateviewspace.cpp:1356
+ #, kde-format
