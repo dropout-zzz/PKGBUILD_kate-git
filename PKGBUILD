@@ -6,26 +6,46 @@
 # Contributor: Andrea Scarpino <andrea@archlinux.org>
 
 pkgname=kate-git
-pkgver=26.07.70_r23764.g5024024285
+pkgver=27.03.70_r24609.g39a35a47de
 pkgrel=1
 arch=($CARCH)
 license=(GPL-2.0-or-later LGPL-2.0-or-later)
 pkgdesc='Advanced text editor'
-groups=(kde-applications-git kde-utilities-git)
+groups=(kde-applications kde-utilities)
 url='https://apps.kde.org/kate/'
-depends=(gcc-libs glibc gpgmepp karchive-git kbookmarks-git kcolorscheme-git kcompletion-git kconfig-git kconfigwidgets-git kcoreaddons-git kcrash-git kdbusaddons-git kguiaddons-git ki18n-git kiconthemes-git kio-git knewstuff-git kparts-git kservice-git ktexteditor-git kuserfeedback-git kwidgetsaddons-git kwindowsystem-git kxmlgui-git qt6-base sh syntax-highlighting-git)
-makedepends=(git extra-cmake-modules-git kdoctools-git qtkeychain-qt6)
+depends=(gcc-libs glibc gpgmepp karchive kbookmarks kcolorscheme kcompletion kconfig kconfigwidgets kcoreaddons kcrash kdbusaddons kguiaddons ki18n kiconthemes kio knewstuff kparts kservice ktexteditor kuserfeedback kwidgetsaddons kwindowsystem kxmlgui qt6-base sh syntax-highlighting)
+makedepends=(git extra-cmake-modules kdoctools qtkeychain-qt6)
 conflicts=(${pkgname%-git} kwrite kwrite-git)
 provides=(${pkgname%-git} kwrite kwrite-git)
 replaces=(kwrite-git)
-optdepends=('clang: C and C++ LSP support'
-            'git: git-blame plugin' 
-            'konsole-git: open a terminal in Kate'
+optdepends=('bash-language-server: Bash LSP support'
+            'blueprint-compiler: GTK Blueprint LSP support'
+            'clang: C and C++ LSP support'
+            'dart: Dart LSP support'
+            'dockerfile-language-server: Dockerfile LSP support'
+            'git: git-blame plugin'
+            'gleam: Gleam LSP support'
+            'gopls: GO LSP support'
+            'haskell-language-server: Haskell LSP support'
+            'konsole: open a terminal in Kate'
+            'julia: Julia LSP support'
+            'lua-language-server: LUA LSP support'
+            'marksman: Markdown LSP support'
             'python-lsp-server: Python LSP support'
-            'qt6-declarative: RBQL plugin'
+            'qt6-declarative: RBQL plugin, QML LSP support'
             'qtkeychain-qt6: SQL plugin'
-            'rust: Rust LSP support'
-            'texlab: LaTeX LSP support')
+            'rust-analyzer: Rust LSP support'
+            'shellcheck: Bash linting'
+            'texlab: LaTeX LSP support'
+            'tinymist: Typst LSP support'
+            'ty: Python LSP support'
+            'typescript-language-server: JavaScript LSP support'
+            'vscode-css-languageserver: CSS LSP support'
+            'vscode-html-languageserver: HTML LSP support'
+            'vscode-json-languageserver: JSON LSP support'
+            'vue-language-server: Vue LSP support'
+            'yaml-language-server: YAML LSP support'
+            'zls: Zig LSP support')
 source=("git+https://github.com/KDE/${pkgname%-git}.git")
 sha256sums=('SKIP')
 
