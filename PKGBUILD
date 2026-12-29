@@ -46,8 +46,10 @@ optdepends=('bash-language-server: Bash LSP support'
             'vue-language-server: Vue LSP support'
             'yaml-language-server: YAML LSP support'
             'zls: Zig LSP support')
-source=("git+https://github.com/KDE/${pkgname%-git}.git")
-sha256sums=('SKIP')
+source=("git+https://github.com/KDE/${pkgname%-git}.git"
+        0001-add-close-tabs-to-left-right-option.patch)
+sha256sums=('SKIP'
+            'SKIP')
 
 pkgver() {
   cd ${pkgname%-git}
@@ -55,6 +57,11 @@ pkgver() {
   _minor_ver="$(grep -m1 'set *(RELEASE_SERVICE_VERSION_MINOR' CMakeLists.txt | cut -d '"' -f2)"
   _micro_ver="$(grep -m1 'set *(RELEASE_SERVICE_VERSION_MICRO' CMakeLists.txt | cut -d '"' -f2)"
   echo "${_major_ver}.${_minor_ver}.${_micro_ver}_r$(git rev-list --count HEAD).g$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+  cd ${pkgname%-git}
+  patch -Np1 -i ../0001-add-close-tabs-to-left-right-option.patch
 }
 
 build() {

@@ -1,0 +1,54 @@
+From 8d8476e2d9aff87f72d3f03a587072268ce84bfd Mon Sep 17 00:00:00 2001
+From: Zz <267457761+dropout-zzz@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 03:56:27 +0900
+Subject: [PATCH] add close tabs to left/right option.
+
+---
+ apps/lib/kateviewspace.cpp | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/apps/lib/kateviewspace.cpp b/apps/lib/kateviewspace.cpp
+index 9c1a2c43bd..98ebb26864 100644
+--- a/apps/lib/kateviewspace.cpp
++++ b/apps/lib/kateviewspace.cpp
+@@ -1181,6 +1181,28 @@ void KateViewSpace::buildContextMenu(int tabIndex, QMenu &menu)
+         });
+     });
+ 
++    auto aCloseTabsToLeft = menuDescription.createAction(QStringLiteral("close_tabs_to_left"), &menu);
++    menu.addAction(aCloseTabsToLeft);
++    aCloseTabsToLeft->setEnabled(tabIndex > 0);
++    connect(aCloseTabsToLeft, &QAction::triggered, this, [this, tabIndex] {
++        QTimer::singleShot(0, this, [this, tabIndex]() {
++            for (int i = tabIndex - 1; i >= 0; --i) {
++                closeTabRequest(i);
++            }
++        });
++    });
++
++    auto aCloseTabsToRight = menuDescription.createAction(QStringLiteral("close_tabs_to_right"), &menu);
++    menu.addAction(aCloseTabsToRight);
++    aCloseTabsToRight->setEnabled(tabIndex < (m_tabBar->count() - 1));
++    connect(aCloseTabsToRight, &QAction::triggered, this, [this, tabIndex] {
++        QTimer::singleShot(0, this, [this, tabIndex]() {
++            for (int i = m_tabBar->count() - 1; i > tabIndex; --i) {
++                closeTabRequest(i);
++            }
++        });
++    });
++
+     QAction *aCloseOtherTabs = menuDescription.createAction(QStringLiteral("close_other_tabs"), &menu);
+     menu.addAction(aCloseOtherTabs);
+     aCloseOtherTabs->setEnabled(m_tabBar->documentList().size() > 1);
+@@ -1353,6 +1375,8 @@ KateContextMenu::MenuDescription KateViewSpace::tabContextMenuDescription(KateMa
+ 
+     auto &entries = description.entries;
+     entries.push_back({QStringLiteral("close_tab"), i18n("&Close Tab"), QStringLiteral("tab-close")});
++    entries.push_back({QStringLiteral("close_tabs_to_left"), i18n("Close Tabs to Left"), QString()});
++    entries.push_back({QStringLiteral("close_tabs_to_right"), i18n("Close Tabs to Right"), QString()});
+     entries.push_back({QStringLiteral("close_other_tabs"), i18n("Close &Other Tabs"), QString()});
+     entries.push_back({QStringLiteral("close_all_tabs"), i18n("Close All &Tabs"), QString()});
+     entries.push_back(fromCollection(QStringLiteral("reopen_latest_closed_document"), i18n("Reopen Latest Closed Document")));
+-- 
+2.52.0.1.g687d5a81bf.dirty
+
